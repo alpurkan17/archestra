@@ -3,6 +3,7 @@ import {
   isAnthropicAzureFoundryEntraIdEnabled,
   isAzureOpenAiEntraIdEnabled,
 } from "@/clients/azure-openai-credentials";
+import { isAnthropicWifEnabled } from "@/clients/anthropic-wif";
 import { isAzureAiFoundryBaseUrl } from "@/clients/azure-url";
 import { isBedrockIamAuthEnabled } from "@/clients/bedrock-credentials";
 import { isVertexAiEnabled } from "@/clients/gemini-client";
@@ -72,6 +73,18 @@ class SystemKeyManager {
       isEnabled: () =>
         isAnthropicAzureFoundryEntraIdEnabled() &&
         isAzureAiFoundryBaseUrl(config.llm.anthropic.baseUrl),
+      customFetch: async () => {
+        const models = await fetchAnthropicModels(
+          "",
+          config.llm.anthropic.baseUrl,
+        );
+        return models.map((m) => ({ id: m.id, displayName: m.displayName }));
+      },
+    },
+    {
+      provider: "anthropic",
+      name: "Anthropic WIF",
+      isEnabled: () => isAnthropicWifEnabled(),
       customFetch: async () => {
         const models = await fetchAnthropicModels(
           "",

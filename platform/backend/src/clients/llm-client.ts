@@ -32,6 +32,7 @@ import {
   getBedrockRegion,
   isBedrockIamAuthEnabled,
 } from "@/clients/bedrock-credentials";
+import { isAnthropicWifEnabled } from "@/clients/anthropic-wif";
 import { isVertexAiEnabled } from "@/clients/gemini-client";
 import config from "@/config";
 import logger from "@/logging";
@@ -113,6 +114,8 @@ export function isApiKeyRequired(
   if (apiKey) return false;
   // Gemini with Vertex AI doesn't require an API key
   if (provider === "gemini" && isVertexAiEnabled()) return false;
+  // Anthropic with WIF doesn't require an API key
+  if (provider === "anthropic" && isAnthropicWifEnabled()) return false;
   return !!providerModelConfigs[provider].apiKeyRequiredMessage;
 }
 

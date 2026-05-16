@@ -778,6 +778,28 @@ These environment variables set the default base URL for each LLM provider. Per-
   - Uses Azure Identity `DefaultAzureCredential` with token scope `https://ai.azure.com/.default`
   - Claude deployments must already exist in the Azure resource. Microsoft lists additional Claude prerequisites: paid eligible subscription, supported region, Azure Marketplace access for partner models, permission to subscribe to model offerings, and Contributor or Owner role on the resource group. Azure also requires Anthropic deployment metadata: `industry`, `organizationName`, and `countryCode`.
 
+- **`ARCHESTRA_ANTHROPIC_WIF_ENABLED`** - Enable Anthropic Workload Identity Federation (keyless auth).
+  - Default: `false`
+  - When enabled, Archestra exchanges an OIDC identity token from your workload for a short-lived Anthropic access token, removing the need for a static API key.
+  - Requires the following env vars to be configured (see below).
+  - See: [Anthropic Workload Identity Federation docs](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation)
+
+- **`ARCHESTRA_ANTHROPIC_WIF_FEDERATION_RULE_ID`** - The Anthropic federation rule ID (`fdrl_...`).
+  - Required when `ARCHESTRA_ANTHROPIC_WIF_ENABLED=true`
+
+- **`ARCHESTRA_ANTHROPIC_WIF_ORGANIZATION_ID`** - The Anthropic organization UUID.
+  - Required when `ARCHESTRA_ANTHROPIC_WIF_ENABLED=true`
+
+- **`ARCHESTRA_ANTHROPIC_WIF_SERVICE_ACCOUNT_ID`** - The Anthropic service account ID (`svac_...`).
+  - Required when `ARCHESTRA_ANTHROPIC_WIF_ENABLED=true`
+
+- **`ARCHESTRA_ANTHROPIC_WIF_WORKSPACE_ID`** - The Anthropic workspace ID (`wrkspc_...`).
+  - Required when `ARCHESTRA_ANTHROPIC_WIF_ENABLED=true`
+
+- **`ARCHESTRA_ANTHROPIC_WIF_IDENTITY_TOKEN_FILE`** - Path to the OIDC identity token file (e.g., `/var/run/secrets/...`).
+  - Required when `ARCHESTRA_ANTHROPIC_WIF_ENABLED=true`
+  - The file must contain a valid JWT from your identity provider (e.g., a Kubernetes projected service-account token, a GitHub Actions OIDC token, or an AWS STS token).
+
 - **`ARCHESTRA_GEMINI_BASE_URL`** - Override the Google Gemini API base URL.
   - Default: `https://generativelanguage.googleapis.com`
   - Use this to point to your own proxy or other custom endpoints
